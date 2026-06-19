@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องคำนวณสิทธิ 60/40</title>
+
+<style>
+body{
+    font-family: system-ui, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#fafafa;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.result{
+    margin-top:20px;
+    background:#eef8ee;
+    border-radius:12px;
+    padding:15px;
+}
+
+.result div{
+    margin:8px 0;
+    font-size:18px;
+}
+
+.highlight{
+    font-weight:bold;
+    color:#0a7d28;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💰 คำนวณสิทธิ 60/40</h1>
+
+<div class="card">
+<label>เงินใน G-Wallet (บาท)</label>
+<input type="number" id="wallet" placeholder="เช่น 74">
+</div>
+
+<div class="card">
+<label>สิทธิรัฐคงเหลือ (บาท)</label>
+<input type="number" id="govRemain" placeholder="เช่น 17">
+</div>
+
+<div class="card">
+<label>ราคาสินค้า (บาท)</label>
+<input type="number" id="price" placeholder="เช่น 68">
+</div>
+
+<button onclick="calculate()">คำนวณ</button>
+
+<div class="result" id="result">
+กรอกข้อมูลแล้วกดคำนวณ
+</div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let wallet = parseFloat(document.getElementById("wallet").value) || 0;
+let govRemain = parseFloat(document.getElementById("govRemain").value) || 0;
+let price = parseFloat(document.getElementById("price").value) || 0;
+
+let customerPay = price * 0.40;
+let govPay = price * 0.60;
+
+let maxBuyByWallet = wallet > 0 ? wallet / 0.40 : 0;
+let maxBuyByGov = govRemain > 0 ? govRemain / 0.60 : 0;
+
+let needTopup = customerPay > wallet
+    ? customerPay - wallet
+    : 0;
+
+document.getElementById("result").innerHTML = `
+<div>🛒 ลูกค้าจ่าย: <span class="highlight">${customerPay.toFixed(2)} บาท</span></div>
+
+<div>🏛️ รัฐช่วย: <span class="highlight">${govPay.toFixed(2)} บาท</span></div>
+
+<div>💳 ซื้อได้สูงสุดจากเงิน G-Wallet:
+<span class="highlight">${maxBuyByWallet.toFixed(2)} บาท</span></div>
+
+<div>🎁 ซื้อได้สูงสุดจากสิทธิรัฐ:
+<span class="highlight">${maxBuyByGov.toFixed(2)} บาท</span></div>
+
+<div>➕ ต้องเติมเงินเพิ่ม:
+<span class="highlight">${needTopup.toFixed(2)} บาท</span></div>
+`;
+}
+
+</script>
+
+</body>
+</html>
